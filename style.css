@@ -1,0 +1,376 @@
+/* Styling System */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --card-bg: rgba(30, 41, 59, 0.6);
+    --input-bg: rgba(15, 23, 42, 0.6);
+    
+    /* State colors */
+    --accent: #4f46e5;
+    --accent-glow: rgba(79, 70, 229, 0.4);
+    --pending-color: #f59e0b;
+    --pending-bg: rgba(245, 158, 11, 0.12);
+    --completed-color: #10b981;
+    --completed-bg: rgba(16, 185, 129, 0.12);
+    --danger-color: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    
+    /* Text */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-completed: #64748b;
+    
+    --border: 1px solid rgba(255, 255, 255, 0.08);
+    --shadow-main: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: var(--text-main);
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Master Container */
+.todo-app-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Header Styling */
+.app-header {
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    background: linear-gradient(to right, #f8fafc, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.app-header .subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
+/* Form Input Bar */
+.task-input-section {
+    background: var(--card-bg);
+    border: var(--border);
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-main);
+    backdrop-filter: blur(10px);
+}
+
+.todo-form {
+    display: flex;
+    gap: 12px;
+}
+
+.todo-form input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    outline: none;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-main);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.todo-form input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.btn-primary {
+    background: var(--accent);
+    border: none;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+/* Kanban-style Board */
+.task-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.board-column {
+    background: var(--card-bg);
+    border: var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-main);
+    backdrop-filter: blur(10px);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 16px;
+}
+
+.column-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* Count badges */
+.badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-pending {
+    color: var(--pending-color);
+    background: var(--pending-bg);
+}
+
+.badge-completed {
+    color: var(--completed-color);
+    background: var(--completed-bg);
+}
+
+/* Task lists */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Individual Task Item styling */
+.task-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.task-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    transform: translateX(2px);
+}
+
+/* Top row: Checkbox, Text, Actions */
+.task-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Styled checkbox */
+.task-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.task-toggle:checked {
+    background: var(--completed-color);
+    border-color: var(--completed-color);
+}
+
+.task-toggle:checked::after {
+    content: '\2713';
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.task-toggle:not(:checked):hover {
+    border-color: var(--accent);
+}
+
+.task-text {
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-main);
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+/* Completed task status text styling */
+.task-item.completed .task-text {
+    color: var(--text-completed);
+    text-decoration: line-through;
+}
+
+/* Editing input field replacement */
+.edit-input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--accent);
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/* Action button icons/text buttons */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.btn-edit {
+    color: var(--text-muted);
+}
+
+.btn-edit:hover {
+    color: var(--accent);
+    background: rgba(79, 70, 229, 0.1);
+}
+
+.btn-delete {
+    color: var(--text-muted);
+}
+
+.btn-delete:hover {
+    color: var(--danger-color);
+    background: var(--danger-bg);
+}
+
+/* Bottom row: timestamps */
+.task-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 8px;
+}
+
+.meta-time {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Empty States */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 60px 20px;
+    flex: 1;
+}
+
+.empty-icon {
+    stroke: var(--text-muted);
+    opacity: 0.4;
+}
+
+.empty-state p {
+    font-size: 0.95rem;
+}
+
+/* Hide elements dynamically */
+.hidden {
+    display: none !important;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    body {
+        padding: 40px 16px;
+    }
+    
+    .task-board {
+        grid-template-columns: 1fr;
+    }
+    
+    .todo-form {
+        flex-direction: column;
+    }
+    
+    .btn-primary {
+        padding: 16px;
+        justify-content: center;
+    }
+}

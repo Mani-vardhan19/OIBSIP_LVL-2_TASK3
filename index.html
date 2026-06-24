@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do Board</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="todo-app-container">
+        <!-- App Header -->
+        <header class="app-header">
+            <h1>Workspace Tasks</h1>
+            <p class="subtitle">Organize, track, and complete your daily goals.</p>
+        </header>
+
+        <!-- Input Bar Section -->
+        <section class="task-input-section">
+            <form id="todo-form" class="todo-form">
+                <input type="text" id="task-input" placeholder="Type a new task..." autocomplete="off" required>
+                <button type="submit" id="add-task-btn" class="btn-primary">
+                    <span>Add Task</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </form>
+        </section>
+
+        <!-- Task board columns -->
+        <div class="task-board">
+            <!-- Pending Tasks Column -->
+            <div class="board-column">
+                <div class="column-header">
+                    <h2>Pending Tasks</h2>
+                    <span id="pending-count" class="badge badge-pending">0 pending</span>
+                </div>
+                <div class="column-content">
+                    <ul id="pending-list" class="task-list">
+                        <!-- Tasks dynamically injected here -->
+                    </ul>
+                    <!-- Empty State -->
+                    <div id="pending-empty" class="empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <p>No pending tasks. Great job!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Tasks Column -->
+            <div class="board-column">
+                <div class="column-header">
+                    <h2>Completed Tasks</h2>
+                    <span id="completed-count" class="badge badge-completed">0 completed</span>
+                </div>
+                <div class="column-content">
+                    <ul id="completed-list" class="task-list">
+                        <!-- Tasks dynamically injected here -->
+                    </ul>
+                    <!-- Empty State -->
+                    <div id="completed-empty" class="empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <p>No completed tasks yet. Keep moving forward!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
